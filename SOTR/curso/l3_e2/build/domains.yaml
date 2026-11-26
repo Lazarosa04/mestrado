@@ -1,0 +1,7 @@
+default: l3_e2
+build_dir: C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build
+domains:
+  - name: l3_e2
+    build_dir: C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/l3_e2
+flash_order:
+  - l3_e2

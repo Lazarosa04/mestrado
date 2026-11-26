@@ -1,0 +1,13 @@
+# Target labels
+ l3_e1
+# Source files and their labels
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e1
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e1.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e1-complete.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-build.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-configure.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-download.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-install.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-mkdir.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-patch.rule
+C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-update.rule

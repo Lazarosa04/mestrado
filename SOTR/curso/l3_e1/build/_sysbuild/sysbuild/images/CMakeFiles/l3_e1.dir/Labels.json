@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e1"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e1.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e1-complete.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-build.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-configure.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-download.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-install.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-mkdir.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-patch.rule"
+		},
+		{
+			"file" : "C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e1/build/_sysbuild/sysbuild/images/l3_e1-prefix/src/l3_e1-stamp/l3_e1-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"l3_e1"
+		],
+		"name" : "l3_e1"
+	}
+}

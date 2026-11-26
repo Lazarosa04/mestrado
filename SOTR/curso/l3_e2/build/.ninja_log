@@ -1,0 +1,27 @@
+# ninja log v7
+49	166	8172414283226057	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-mkdir	5cb332a1236dae7d
+49	166	8172414283226057	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-mkdir	5cb332a1236dae7d
+167	276	8172414284288117	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-download	53dd9f9a8d08f902
+167	276	8172414284288117	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-download	53dd9f9a8d08f902
+277	397	8172414285500224	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-update	bd2b5d6a4a2af5b9
+277	397	8172414285500224	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-update	bd2b5d6a4a2af5b9
+398	523	8172414286759810	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-patch	d924bddb5c6aa125
+398	523	8172414286759810	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-patch	d924bddb5c6aa125
+523	647	8172414288020314	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-configure	c60ab190fa82b9d3
+523	647	8172414288020314	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-configure	c60ab190fa82b9d3
+648	71277	8172414288120822	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-build	5773964d4732da7c
+648	71277	8172414288120822	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-build	5773964d4732da7c
+71277	71335	8172414994419523	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-install	9c34b39effdfdede
+71277	71335	8172414994419523	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-install	9c34b39effdfdede
+71335	71442	8172414995972321	_sysbuild/sysbuild/images/CMakeFiles/l3_e2-complete	2ba594062fa1c89
+71335	71442	8172414995972321	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-done	2ba594062fa1c89
+71335	71442	8172414995972321	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e2-complete	2ba594062fa1c89
+71335	71442	8172414995972321	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-done	2ba594062fa1c89
+104	1369	8172415121759176	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-build	5773964d4732da7c
+104	1369	8172415121759176	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-build	5773964d4732da7c
+1370	1473	8172415134418113	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-install	9c34b39effdfdede
+1370	1473	8172415134418113	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-install	9c34b39effdfdede
+1473	1656	8172415137175352	_sysbuild/sysbuild/images/CMakeFiles/l3_e2-complete	2ba594062fa1c89
+1473	1656	8172415137175352	_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-done	2ba594062fa1c89
+1473	1656	8172415137175352	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/CMakeFiles/l3_e2-complete	2ba594062fa1c89
+1473	1656	8172415137175352	C:/Users/ruisa/Desktop/work/mestrado/SOTR/curso/l3_e2/build/_sysbuild/sysbuild/images/l3_e2-prefix/src/l3_e2-stamp/l3_e2-done	2ba594062fa1c89
