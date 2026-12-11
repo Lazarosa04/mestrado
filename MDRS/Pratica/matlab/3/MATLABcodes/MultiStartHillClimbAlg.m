@@ -1,4 +1,4 @@
-function [bSol,noCycles,avObjective,bTime,bObjective] = MultiStartHillClimbAlg(nNodes,Links,T,sP,nSP,timeLimit,L,C,alpha)
+function [bSol,noCycles,avObjective,bTime] = MultiStartHillClimbingAlg(nNodes,Links,T,sP,nSP,timeLimit,L ,alpha)
 % INPUT:
 %   nNodes    - number of nodes of the network
 %   Links     - matrix with the links of the network
@@ -6,102 +6,69 @@ function [bSol,noCycles,avObjective,bTime,bObjective] = MultiStartHillClimbAlg(n
 %   sP        - cell array with the candidate routing paths of each flow
 %   nSP       - row vector with the number of candidate routing paths of each flow
 %   timeLimit - runtime limit of the algorithm
-%   L         - matrix with the link lengths
-%   C         - matrix with the link capacities
+%   L         - link lengths
+%   C         - link capacities
 %   alpha     - maximum allowed link load fraction
 % OUTPUT:
 %   bSol        - vector with the selected routing path index for each flow
-%   noCycles    - number of starting solutions generated within the time limit
-%   avObjective - average energy consumption of feasible local optima
+%   noCycles    - number of cycles run by the algorithm with the runtime limit
+%   avObjective - average worst link load value among all generated solutions
 %   bTime       - runtime at which the algorithm found the best solution
-%   bObjective  - energy consumption of the best solution
-    if ~isscalar(alpha) || isnan(alpha) || alpha <= 0 || alpha > 1
-        error('MultiStartHillClimbAlg:InvalidAlpha', ...
-            'alpha must be a scalar in the interval (0, 1].');
-    end
-    if ~isscalar(timeLimit) || isnan(timeLimit) || timeLimit <= 0
-        error('MultiStartHillClimbAlg:InvalidTimeLimit', ...
-            'timeLimit must be a positive scalar.');
-    end
 
     t= tic;
+    nFlows= size(T,1);  % no. of flows equal to the no. of rows of matrix T
     bObjective= inf;
     noCycles= 0;
-    feasibleCycles= 0;
     aux= 0;
-    bSol= [];
-    bTime= NaN;
-
     while toc(t) < timeLimit
+        sol= RandomGreedySelection(nNodes,Links,T,sP,nSP);
+        sol= HillClimbingSelection(sol,nNodes,Links,T,sP,nSP);
+        Loads= calcLinkLoads(nNodes,Links,T,sP,sol);
+        load= max(max(Loads(:,3:4)));
         noCycles= noCycles+1;
-        sol= RandomGreedySelection(nNodes,Links,T,sP,nSP,L,C,alpha);
-        if isempty(sol)
-            continue;
-        end
-
-        sol= HillClimbingSelection(sol,nNodes,Links,T,sP,nSP,L,C,alpha);
-        [energy,feasible]= EvaluateSolution(nNodes,Links,T,sP,sol,L,C,alpha);
-        if ~feasible
-            continue;
-        end
-
-        feasibleCycles= feasibleCycles+1;
-        aux= aux+energy;
-        if energy < bObjective
+        aux= aux+load;
+        if load<bObjective
             bSol= sol;
-            bObjective= energy;
+            bObjective= load;
             bTime= toc(t);
         end
     end
-
-    if feasibleCycles == 0
-        error('MultiStartHillClimbAlg:NoFeasibleSolution', ...
-            'No feasible routing solution was found within the time limit.');
-    end
-    avObjective= aux/feasibleCycles;
+    avObjective= aux/noCycles;
 end
 
-function sol= RandomGreedySelection(nNodes,Links,T,sP,nSP,L,C,alpha)
+
+
+function sol= RandomGreedySelection(nNodes,Links,T,sP,nSP)
     nFlows= size(T,1);
     sol= zeros(1,nFlows);
-    flowOrder= randperm(nFlows);
 
-    for i= 1:nFlows
-        f= flowOrder(i);
-        bestEnergy= inf;
-        bestPath= 0;
+    flowOrder = randperm(nFlows);
 
-        for p= 1:nSP(f)
-            candidate= sol;
-            candidate(f)= p;
-            [energy,feasible]= EvaluateSolution( ...
-                nNodes,Links,T,sP,candidate,L,C,alpha);
-            if feasible && energy < bestEnergy
-                bestEnergy= energy;
-                bestPath= p;
+    for i = 1:nFlows
+        f = flowOrder(i);
+        bestLoad = inf;
+        bestPath = 0;
+        for p = 1:nSP(f)
+            sol(f) = p;
+            Loads = calcLinkLoads(nNodes, Links, T, sP, sol);
+            currentLoad = max(max(Loads(:,3:4)));
+            if currentLoad < bestLoad
+                bestLoad = currentLoad;
+                bestPath = p;
             end
         end
-
-        if bestPath == 0
-            sol= [];
-            return;
-        end
-        sol(f)= bestPath;
+        sol(f) = bestPath;
     end
 end
 
-function sol= HillClimbingSelection(sol,nNodes,Links,T,sP,nSP,L,C,alpha)
+function sol= HillClimbingSelection(sol,nNodes,Links,T,sP,nSP)
     nFlows= size(T,1);
-    [currentEnergy,feasible]= EvaluateSolution( ...
-        nNodes,Links,T,sP,sol,L,C,alpha);
-    if ~feasible
-        error('MultiStartHillClimbAlg:InfeasibleInitialSolution', ...
-            'Hill climbing requires a feasible initial solution.');
-    end
+    Loads= calcLinkLoads(nNodes,Links,T,sP,sol);
+    currentLoad= max(max(Loads(:,3:4)));
 
     while true
         bestSol= sol;
-        bestEnergy= currentEnergy;
+        bestLoad= currentLoad;
 
         for f= 1:nFlows
             for p= 1:nSP(f)
@@ -111,34 +78,21 @@ function sol= HillClimbingSelection(sol,nNodes,Links,T,sP,nSP,L,C,alpha)
 
                 candidate= sol;
                 candidate(f)= p;
-                [candidateEnergy,feasible]= EvaluateSolution( ...
-                    nNodes,Links,T,sP,candidate,L,C,alpha);
-                if feasible && candidateEnergy < bestEnergy
+                Loads= calcLinkLoads(nNodes,Links,T,sP,candidate);
+                candidateLoad= max(max(Loads(:,3:4)));
+
+                if candidateLoad < bestLoad
                     bestSol= candidate;
-                    bestEnergy= candidateEnergy;
+                    bestLoad= candidateLoad;
                 end
             end
         end
 
-        if bestEnergy >= currentEnergy
+        if bestLoad >= currentLoad
             break;
         end
 
         sol= bestSol;
-        currentEnergy= bestEnergy;
+        currentLoad= bestLoad;
     end
-end
-
-function [energy,feasible]= EvaluateSolution(nNodes,Links,T,sP,sol,L,C,alpha)
-    Loads= calcLinkLoads(nNodes,Links,T,sP,sol);
-    fromNodes= Links(:,1);
-    toNodes= Links(:,2);
-    forwardCapacity= C(sub2ind(size(C),fromNodes,toNodes));
-    reverseCapacity= C(sub2ind(size(C),toNodes,fromNodes));
-    loadFractions= Loads(:,3:4)./[forwardCapacity reverseCapacity];
-    feasible= max(max(loadFractions)) <= alpha + 1e-12;
-
-    activeLinks= any(Loads(:,3:4) > 0,2);
-    linkLengths= L(sub2ind(size(L),fromNodes,toNodes));
-    energy= sum(2 + activeLinks.*(18 + 0.2*linkLengths));
 end
